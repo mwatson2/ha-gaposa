@@ -48,6 +48,7 @@ async def test_form_creates_entry(
     assert len(mock_setup_entry.mock_calls) == 1
     # New entries do not store an API key; the built-in default is used.
     assert CONF_API_KEY not in result["data"]
+    assert mock_gaposa.config_flow_cls.call_args[0][0] == DEFAULT_API_KEY
 
 
 async def test_form_aborts_when_already_configured(

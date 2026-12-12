@@ -1,0 +1,41 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Account is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "unique_id_mismatch": "The credentials entered belong to a different Gaposa account"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "no_clients": "Login succeeded but no Gaposa RollApp accounts are linked to this user.",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "api_key": "API key",
+          "password": "Password",
+          "username": "Username"
+        },
+        "data_description": {
+          "api_key": "The API key for the Gaposa cloud service",
+          "password": "The password for your Gaposa account",
+          "username": "The username for your Gaposa account"
+        },
+        "description": "Enter your Gaposa cloud account credentials",
+        "title": "Connect to Gaposa"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "The password for your Gaposa account"
+        },
+        "description": "The stored credentials for {username} are no longer valid. Enter the current password to re-authenticate.",
+        "title": "Re-authenticate Gaposa"
+      }
+    }
+  }
+}

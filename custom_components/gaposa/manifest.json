@@ -1,0 +1,15 @@
+{
+  "domain": "gaposa",
+  "name": "Gaposa",
+  "categories": ["blinds_curtains"],
+  "codeowners": ["@mwatson2"],
+  "config_flow": true,
+  "connectivity": ["cloud"],
+  "documentation": "https://github.com/mwatson2/ha-gaposa",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/mwatson2/ha-gaposa/issues",
+  "loggers": ["gaposa"],
+  "requirements": ["pygaposa==0.3.0"],
+  "version": "0.1.0"
+}

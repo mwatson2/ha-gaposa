@@ -12,13 +12,12 @@ from homeassistant.const import CONF_API_KEY, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from pygaposa import FirebaseAuthException, Gaposa, GaposaAuthException
 
-from .const import DEFAULT_GATEWAY_NAME, DOMAIN
+from .const import DEFAULT_API_KEY, DEFAULT_GATEWAY_NAME, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
 STEP_USER_DATA_SCHEMA = probatio.Schema(
     {
-        probatio.Required(CONF_API_KEY): str,
         probatio.Required(CONF_USERNAME): str,
         probatio.Required(CONF_PASSWORD): str,
     }
@@ -44,8 +43,10 @@ class GaposaConfigFlow(ConfigFlow, domain=DOMAIN):
         client-membership order or count; ``None`` on any failure.
         ``error`` is ``""`` on success.
         """
+        # Entries created before 0.1.0 carry their own API key; newer
+        # entries rely on the built-in default.
         gaposa = Gaposa(
-            data[CONF_API_KEY],
+            data.get(CONF_API_KEY, DEFAULT_API_KEY),
             websession=async_get_clientsession(self.hass),
         )
         # Snapshot the client list inside the try — pygaposa's close()

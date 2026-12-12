@@ -14,16 +14,14 @@
     "step": {
       "user": {
         "data": {
-          "api_key": "API key",
           "password": "Password",
           "username": "Username"
         },
         "data_description": {
-          "api_key": "The API key for the Gaposa cloud service",
-          "password": "The password for your Gaposa account",
-          "username": "The username for your Gaposa account"
+          "password": "The password for your Gaposa RollApp account",
+          "username": "The email address of your Gaposa RollApp account"
         },
-        "description": "Enter your Gaposa cloud account credentials",
+        "description": "Enter your Gaposa RollApp account credentials",
         "title": "Connect to Gaposa"
       },
       "reauth_confirm": {

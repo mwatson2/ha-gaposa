@@ -6,9 +6,14 @@ from unittest.mock import MagicMock
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from pygaposa import FirebaseAuthException, GaposaAuthException
 from pytest_homeassistant.common import MockConfigEntry
+
+from custom_components.gaposa.const import DEFAULT_API_KEY, DOMAIN
+
+from .conftest import TEST_EMAIL, TEST_PASSWORD, TEST_USER_UID
 
 
 async def test_setup_and_unload(
@@ -90,3 +95,32 @@ async def test_auth_failure_starts_reauth_flow(
     flows = hass.config_entries.flow.async_progress_by_handler("gaposa")
     assert len(flows) == 1
     assert flows[0]["context"]["source"] == "reauth"
+
+
+async def test_setup_without_stored_api_key_uses_default(
+    hass: HomeAssistant,
+    mock_gaposa: MagicMock,
+) -> None:
+    """Entries created by the keyless config flow use the built-in API key."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={CONF_USERNAME: TEST_EMAIL, CONF_PASSWORD: TEST_PASSWORD},
+        title="Gaposa Gateway",
+        unique_id=TEST_USER_UID,
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
+    assert mock_gaposa.coordinator_cls.call_args[0][0] == DEFAULT_API_KEY
+
+
+async def test_setup_with_stored_api_key_uses_it(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_gaposa: MagicMock,
+) -> None:
+    """Entries from before 0.1.0 keep using their stored API key."""
+    assert mock_gaposa.coordinator_cls.call_args[0][0] == "test-apikey"

@@ -96,12 +96,16 @@ def mock_gaposa(mock_motors: list[MotorImpl]) -> Generator[MagicMock]:
         patch(
             "custom_components.gaposa.coordinator.Gaposa",
             return_value=instance,
-        ),
+        ) as coordinator_cls,
         patch(
             "custom_components.gaposa.config_flow.Gaposa",
             return_value=instance,
-        ),
+        ) as config_flow_cls,
     ):
+        # Expose the class mocks so tests can assert constructor args
+        # (e.g. which API key was passed).
+        instance.coordinator_cls = coordinator_cls
+        instance.config_flow_cls = config_flow_cls
         yield instance
 
 

@@ -14,7 +14,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from pygaposa import Device, FirebaseAuthException, Gaposa, GaposaAuthException, Motor
 
-from .const import UPDATE_INTERVAL, UPDATE_INTERVAL_FAST
+from .const import DEFAULT_API_KEY, UPDATE_INTERVAL, UPDATE_INTERVAL_FAST
 
 if TYPE_CHECKING:
     from . import GaposaConfigEntry
@@ -54,8 +54,11 @@ class DataUpdateCoordinatorGaposa(DataUpdateCoordinator[dict[str, Motor]]):
         cancellation) can find and close the client.
         """
         websession = async_get_clientsession(self.hass)
+        # Entries created before 0.1.0 carry their own API key; newer
+        # entries rely on the built-in default.
         self.gaposa = Gaposa(
-            self.config_entry.data[CONF_API_KEY], websession=websession
+            self.config_entry.data.get(CONF_API_KEY, DEFAULT_API_KEY),
+            websession=websession,
         )
         try:
             async with timeout(10):

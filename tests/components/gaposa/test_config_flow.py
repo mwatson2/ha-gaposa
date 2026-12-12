@@ -13,14 +13,13 @@ from homeassistant.data_entry_flow import FlowResultType
 from pygaposa import FirebaseAuthException, GaposaAuthException
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.gaposa.const import DOMAIN
+from custom_components.gaposa.const import DEFAULT_API_KEY, DOMAIN
 
 from .conftest import TEST_USER_UID
 
 pytestmark = pytest.mark.usefixtures("mock_setup_entry")
 
 USER_INPUT = {
-    CONF_API_KEY: "test-apikey",
     CONF_USERNAME: "test@example.com",
     CONF_PASSWORD: "test-password",
 }
@@ -47,6 +46,8 @@ async def test_form_creates_entry(
     assert result["data"] == USER_INPUT
     assert result["result"].unique_id == TEST_USER_UID
     assert len(mock_setup_entry.mock_calls) == 1
+    # New entries do not store an API key; the built-in default is used.
+    assert CONF_API_KEY not in result["data"]
 
 
 async def test_form_aborts_when_already_configured(

@@ -14,7 +14,9 @@ Originally developed as a Home Assistant Core integration ([home-assistant/core#
 
 ### Via the Home Assistant Marketplace / HACS
 
-Add this repository (`mwatson2/ha-gaposa`) as an integration, install it, then restart Home Assistant if prompted.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mwatson2&repository=ha-gaposa&category=integration)
+
+Click the badge above, or add this repository (`mwatson2/ha-gaposa`) as an integration manually, install it, then restart Home Assistant if prompted.
 
 ### Manual
 

@@ -9,10 +9,8 @@ DEFAULT_GATEWAY_NAME = "Gaposa Gateway"
 # on GitHub, so it is stored hex-encoded to stay out of automated
 # secret scanners. Decode-at-import is obfuscation as a courtesy to
 # Gaposa, not a security measure.
-# TODO(mwatson2): replace with the hex of the real key before the
-# first release: python3 -c "print('<key>'.encode().hex())"
 _DEFAULT_API_KEY_HEX = (
-    "6e6f742d612d7265616c2d6b65792d7265706c6163652d6265666f72652d72656c65617365"
+    "41497a61537943424e6a5f62595a36566d485538694e75566d76756a3048514c70763444546645"
 )
 DEFAULT_API_KEY = bytes.fromhex(_DEFAULT_API_KEY_HEX).decode("ascii")
 
